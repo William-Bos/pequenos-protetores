@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pequenos Protetores · prévia</title>
+<meta name="description" content="Prévia interativa da plataforma Pequenos Protetores: histórias animadas e missões para crianças cuidarem dos animais e da natureza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ceu:#bfe6f5; --ceu2:#e6f6fb; --grama:#7cc67a; --grama2:#4f9e57; --folha:#2f7a45;
+  --sol:#ffd45c; --coral:#ff8a65; --terra:#a86b3c; --creme:#fff8ea; --tinta:#2b3a33;
+  --agua:#5bb8e0; --raio:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--tinta);background:var(--creme);line-height:1.5}
+h1,h2,h3,button{font-family:"Baloo 2",system-ui,sans-serif}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+button{cursor:pointer;border:0;border-radius:999px;font-weight:700;font-size:1.05rem;padding:.7em 1.4em;transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-2px)}
+button:active{transform:translateY(1px)}
+button:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+.btn{background:var(--coral);color:#fff;box-shadow:0 5px 0 #d9643f}
+.btn.verde{background:var(--grama2);box-shadow:0 5px 0 var(--folha)}
+.btn.leve{background:#fff;color:var(--tinta);box-shadow:0 5px 0 #e3d6bd}
+
+/* topo */
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Baloo 2";font-weight:800;font-size:1.35rem;text-decoration:none}
+.logo svg{width:42px;height:42px}
+nav .links{display:flex;gap:18px;font-weight:700}
+nav .links a{text-decoration:none;padding:6px 4px;border-bottom:3px solid transparent}
+nav .links a:hover{border-color:var(--sol)}
+
+.hero{background:linear-gradient(var(--ceu2),var(--ceu));position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center;padding:30px 20px 0}
+.hero h1{font-size:clamp(2.3rem,5vw,3.8rem);color:var(--folha)}
+.hero h1 span{color:var(--coral)}
+.hero p{font-size:1.2rem;max-width:30em}
+.hero .acoes{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0 40px}
+.cena-hero{width:100%;height:auto;display:block}
+.nuvem{animation:nuvem 38s linear infinite}
+.nuvem.b{animation-duration:55s;animation-delay:-20s}
+@keyframes nuvem{from{transform:translateX(-160px)}to{transform:translateX(620px)}}
+.sol-raios{transform-origin:430px 70px;animation:gira 24s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* cachorro */
+.cauda{transform-box:fill-box;transform-origin:0% 90%;animation:abana .35s ease-in-out infinite alternate}
+@keyframes abana{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
+.orelha{transform-box:fill-box;transform-origin:50% 0;animation:orelha 2.4s ease-in-out infinite}
+@keyframes orelha{0%,80%,100%{transform:rotate(0)}88%{transform:rotate(-14deg)}}
+.pula{animation:pula 1.6s ease-in-out infinite}
+@keyframes pula{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(-16px)}}
+.anda{animation:anda 9s ease-in-out infinite alternate}
+@keyframes anda{from{transform:translateX(0)}to{transform:translateX(120px)}}
+.perna{transform-box:fill-box;transform-origin:50% 0;animation:passo .45s ease-in-out infinite alternate}
+.perna.b{animation-delay:-.225s}
+@keyframes passo{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.pisca{transform-box:fill-box;transform-origin:center;animation:pisca 4s infinite}
+@keyframes pisca{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.passaro{animation:voa 7s ease-in-out infinite}
+@keyframes voa{0%{transform:translate(0,0)}50%{transform:translate(60px,-20px)}100%{transform:translate(0,0)}}
+.asa{transform-box:fill-box;transform-origin:0 100%;animation:asa .25s ease-in-out infinite alternate}
+@keyframes asa{from{transform:rotate(0)}to{transform:rotate(-35deg)}}
+.balanca{transform-box:fill-box;transform-origin:50% 100%;animation:balanca 3s ease-in-out infinite alternate}
+@keyframes balanca{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+
+section{padding:70px 0}
+.titulo-sec{text-align:center;margin-bottom:30px}
+.titulo-sec h2{font-size:clamp(1.9rem,4vw,2.7rem);color:var(--folha)}
+.titulo-sec p{font-size:1.1rem;margin:0 auto;max-width:36em}
+.selo{display:inline-block;background:var(--sol);font-family:"Baloo 2";font-weight:700;padding:2px 14px;border-radius:999px;margin-bottom:10px}
+
+/* história */
+.palco{background:#fff;border-radius:var(--raio);box-shadow:0 10px 0 #eadfc9;overflow:hidden;max-width:880px;margin:0 auto}
+.palco svg{display:block;width:100%;height:auto;background:var(--ceu)}
+.legenda{display:flex;gap:16px;align-items:center;padding:18px 22px;flex-wrap:wrap}
+.legenda p{flex:1 1 300px;margin:0;font-size:1.2rem;font-weight:700;min-height:3.6em;display:flex;align-items:center}
+.pontos{display:flex;gap:6px;justify-content:center;padding-bottom:16px}
+.pontos i{width:12px;height:12px;border-radius:50%;background:#e3d6bd;transition:all .3s}
+.pontos i.on{background:var(--coral);width:30px;border-radius:8px}
+.cena-el{transition:opacity .8s,transform .8s}
+.oculto{opacity:0}
+.lixo-h{transition:opacity .8s,transform .8s}
+.limpo .lixo-h{opacity:0;transform:translateY(30px)}
+.flor{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .8s cubic-bezier(.3,1.6,.5,1)}
+.florido .flor{transform:scale(1)}
+.rio{transition:fill 1.2s}
+.sujo .rio{fill:#8b9b7e}
+.balao{transition:opacity .5s,transform .5s;transform-box:fill-box;transform-origin:0 100%}
+.balao.oculto{transform:scale(.6)}
+
+/* missão */
+.missao{background:linear-gradient(#e9f7e4,#d4efcc)}
+.painel{display:grid;grid-template-columns:270px 1fr;gap:22px;align-items:start}
+.etapas{background:#fff;border-radius:var(--raio);padding:20px;box-shadow:0 8px 0 #b9dcae}
+.etapas h3{font-size:1.4rem}
+.etapa{display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;margin-bottom:6px;font-weight:700;opacity:.5;transition:all .3s}
+.etapa.ativa{opacity:1;background:#fff4d1}
+.etapa.feita{opacity:1}
+.etapa .estrela{font-size:1.5rem;filter:grayscale(1);transition:filter .3s,transform .4s}
+.etapa.feita .estrela{filter:none;transform:rotate(360deg) scale(1.15)}
+.barra{height:14px;background:#eee;border-radius:9px;overflow:hidden;margin:14px 0 6px}
+.barra b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sol),var(--coral));transition:width .5s}
+.dica{font-size:1.05rem;background:var(--creme);padding:12px;border-radius:14px;margin-top:12px}
+.jogo{position:relative;background:#fff;border-radius:var(--raio);box-shadow:0 8px 0 #b9dcae;overflow:hidden}
+.jogo svg{display:block;width:100%;height:auto}
+.clicavel{cursor:pointer}
+.clicavel:hover{filter:brightness(1.1) drop-shadow(0 0 6px #fff)}
+.clicavel:focus{outline:none}
+.clicavel:focus-visible{filter:drop-shadow(0 0 6px var(--coral))}
+.recolhe{transition:transform .6s cubic-bezier(.5,-0.4,.7,1),opacity .6s}
+.pulsar{animation:pulsar 1.2s ease-in-out infinite}
+@keyframes pulsar{50%{opacity:.45}}
+.agua-tigela{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .8s}
+.cheia .agua-tigela{transform:scaleY(1)}
+.arvore{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .9s cubic-bezier(.3,1.6,.5,1)}
+.arvore.cresceu{transform:scale(1)}
+.vitoria{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,248,234,.92);opacity:0;pointer-events:none;transition:opacity .5s;text-align:center;padding:20px}
+.vitoria.on{opacity:1;pointer-events:auto}
+.medalha{font-size:4.5rem;animation:pula 1.6s ease-in-out infinite}
+.vitoria h3{font-size:2rem;color:var(--folha)}
+.confete{position:absolute;z-index:2;width:10px;height:14px;top:-20px;border-radius:3px;animation:cai linear forwards}
+@keyframes cai{to{transform:translateY(560px) rotate(720deg)}}
+
+/* recursos */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border-radius:var(--raio);padding:22px;box-shadow:0 8px 0 #eadfc9;transition:transform .2s}
+.card:hover{transform:translateY(-6px) rotate(-1deg)}
+.card .ic{font-size:2.2rem}
+.card h3{font-size:1.3rem;margin-top:6px}
+.card p{margin:0}
+footer{background:var(--folha);color:#e9f7e4;padding:34px 0;text-align:center}
+footer p{margin:4px 0}
+
+@media (max-width:860px){
+  .hero-grid,.painel{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr}
+  nav .links{display:none}
+}
+@media (max-width:520px){.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<!-- símbolos reutilizados: cachorro e passarinho -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="dog">
+      <path class="cauda" d="M-46 -32 q-24 -18 -18 -40" stroke="#c98a4b" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <rect class="perna" x="-38" y="-14" width="11" height="26" rx="5" fill="#c98a4b"/>
+      <rect class="perna b" x="18" y="-14" width="11" height="26" rx="5" fill="#c98a4b"/>
+      <ellipse cx="-6" cy="-28" rx="46" ry="26" fill="#e7a764"/>
+      <ellipse cx="-4" cy="-20" rx="26" ry="13" fill="#fbe3c4"/>
+      <rect class="perna b" x="-26" y="-12" width="11" height="26" rx="5" fill="#e7a764"/>
+      <rect class="perna" x="28" y="-12" width="11" height="26" rx="5" fill="#e7a764"/>
+      <g transform="translate(44 -58)">
+        <circle r="30" fill="#e7a764"/>
+        <ellipse class="orelha" cx="-24" cy="-6" rx="11" ry="22" fill="#8a5a33" transform="rotate(20)"/>
+        <ellipse class="orelha" cx="24" cy="-6" rx="11" ry="22" fill="#8a5a33" transform="rotate(-20)"/>
+        <ellipse cx="6" cy="12" rx="18" ry="13" fill="#fbe3c4"/>
+        <ellipse class="pisca" cx="-9" cy="-4" rx="4.5" ry="5.5" fill="#2b3a33"/>
+        <ellipse class="pisca" cx="15" cy="-4" rx="4.5" ry="5.5" fill="#2b3a33"/>
+        <circle cx="-7.5" cy="-6" r="1.6" fill="#fff"/><circle cx="16.5" cy="-6" r="1.6" fill="#fff"/>
+        <ellipse cx="7" cy="6" rx="6" ry="4.5" fill="#2b3a33"/>
+        <path d="M1 15 q6 6 12 0" stroke="#2b3a33" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M5 17 q2 9 5 0" fill="#ff7b8a"/>
+        <circle cx="-17" cy="9" r="4" fill="#ff9e9e" opacity=".6"/><circle cx="27" cy="9" r="4" fill="#ff9e9e" opacity=".6"/>
+      </g>
+      <path d="M22 -42 q14 10 30 2" stroke="#ff5f6d" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <circle cx="38" cy="-36" r="5" fill="#ffd45c"/>
+    </g>
+    <g id="passaro">
+      <ellipse cx="0" cy="0" rx="16" ry="12" fill="#5bb8e0"/>
+      <circle cx="14" cy="-8" r="9" fill="#5bb8e0"/>
+      <circle cx="16" cy="-10" r="2" fill="#2b3a33"/>
+      <path d="M22 -8 l8 3 l-8 2z" fill="#ffb347"/>
+      <path class="asa" d="M-4 -2 q-6 -18 -18 -14 q6 10 18 14z" fill="#3d97c2"/>
+      <path d="M-15 2 l-10 -4 l2 8z" fill="#3d97c2"/>
+    </g>
+    <g id="arvore">
+      <rect x="-7" y="-40" width="14" height="40" rx="4" fill="#a86b3c"/>
+      <circle cx="0" cy="-58" r="30" fill="#4f9e57"/>
+      <circle cx="-18" cy="-44" r="18" fill="#5fb065"/>
+      <circle cx="18" cy="-46" r="18" fill="#5fb065"/>
+      <circle cx="-8" cy="-66" r="4" fill="#ff8a65"/><circle cx="12" cy="-56" r="4" fill="#ff8a65"/>
+    </g>
+    <g id="flor">
+      <path d="M0 0 v-22" stroke="#4f9e57" stroke-width="3"/>
+      <g transform="translate(0 -26)">
+        <circle cx="-6" r="6" fill="#ff9ec7"/><circle cx="6" r="6" fill="#ff9ec7"/>
+        <circle cy="-6" r="6" fill="#ff9ec7"/><circle cy="6" r="6" fill="#ff9ec7"/>
+        <circle r="4.5" fill="#ffd45c"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#7cc67a"/><path d="M24 36c-9-5-13-10-13-15a7 7 0 0 1 13-3a7 7 0 0 1 13 3c0 5-4 10-13 15z" fill="#fff"/><circle cx="24" cy="22" r="4" fill="#ff8a65"/></svg>
+        Pequenos Protetores
+      </a>
+      <div class="links"><a href="#historias">Histórias</a><a href="#missao">Missões</a><a href="#plataforma">A plataforma</a></div>
+    </nav>
+  </div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Cuidar dos animais e da natureza é <span>coisa de herói</span>.</h1>
+      <p>Histórias animadas, missões e desafios para as crianças aprenderem brincando a proteger os bichinhos, os rios e as florestas.</p>
+      <div class="acoes">
+        <a href="#historias"><button class="btn">Ver uma história</button></a>
+        <a href="#missao"><button class="btn verde">Jogar uma missão</button></a>
+      </div>
+    </div>
+    <svg class="cena-hero" viewBox="0 0 520 380" role="img" aria-label="Cachorrinho Pipoca brincando no parque com um passarinho">
+      <g class="sol-raios"><circle cx="430" cy="70" r="34" fill="#ffd45c"/>
+        <g stroke="#ffd45c" stroke-width="6" stroke-linecap="round"><path d="M430 18v-12M430 122v12M378 70h-12M482 70h12M393 33l-8-8M467 107l8 8M393 107l-8 8M467 33l8-8"/></g></g>
+      <g class="nuvem"><ellipse cx="60" cy="70" rx="44" ry="18" fill="#fff"/><ellipse cx="85" cy="58" rx="28" ry="18" fill="#fff"/></g>
+      <g class="nuvem b"><ellipse cx="0" cy="120" rx="36" ry="14" fill="#fff" opacity=".85"/><ellipse cx="20" cy="110" rx="22" ry="14" fill="#fff" opacity=".85"/></g>
+      <path d="M0 260 Q130 200 260 240 T520 230 V380 H0z" fill="#9bd68f"/>
+      <path d="M0 300 Q160 260 300 300 T520 290 V380 H0z" fill="#7cc67a"/>
+      <g class="balanca"><use href="#arvore" x="70" y="290"/></g>
+      <g class="balanca" style="animation-delay:-1.5s"><use href="#arvore" x="470" y="280" transform="scale(1)"/></g>
+      <use href="#flor" x="150" y="330"/><use href="#flor" x="400" y="340"/><use href="#flor" x="420" y="325"/>
+      <g class="passaro"><use href="#passaro" x="300" y="150"/></g>
+      <g class="anda"><g class="pula"><use href="#dog" x="200" y="330"/></g></g>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section id="historias">
+  <div class="wrap">
+    <div class="titulo-sec">
+      <span class="selo">Histórias animadas</span>
+      <h2>Pipoca e o rio do parque</h2>
+      <p>Uma história curta, com narração e cenas que mudam conforme a leitura. Aperte play ou vá passando no seu tempo.</p>
+    </div>
+    <div class="palco">
+      <svg id="cenaHistoria" viewBox="0 0 800 380" role="img" aria-label="Cena da história">
+        <circle cx="700" cy="70" r="36" fill="#ffd45c"/>
+        <g class="nuvem"><ellipse cx="100" cy="70" rx="50" ry="18" fill="#fff"/><ellipse cx="130" cy="58" rx="30" ry="18" fill="#fff"/></g>
+        <path d="M0 220 Q200 180 400 215 T800 205 V380 H0z" fill="#9bd68f"/>
+        <path class="rio" d="M0 290 Q200 260 420 290 T800 280 V330 Q600 320 420 335 T0 335z" fill="#5bb8e0"/>
+        <path d="M0 335 Q200 330 420 335 T800 330 V380 H0z" fill="#7cc67a"/>
+        <use href="#arvore" x="90" y="240"/><use href="#arvore" x="720" y="235"/>
+        <g class="lixo-h">
+          <rect x="300" y="282" width="26" height="16" rx="4" fill="#c7c7c7" transform="rotate(-15 313 290)"/>
+          <path d="M480 300 l20 -6 l6 16 l-22 4z" fill="#e6e1d8" stroke="#bbb"/>
+          <rect x="560" y="290" width="12" height="22" rx="4" fill="#9fd3ff" opacity=".8" transform="rotate(70 566 300)"/>
+          <rect x="230" y="245" width="16" height="12" rx="2" fill="#d65a5a" transform="rotate(10 238 250)"/>
+        </g>
+        <g class="flor-grupo">
+          <use class="flor" href="#flor" x="200" y="250"/><use class="flor" href="#flor" x="250" y="240"/>
+          <use class="flor" href="#flor" x="520" y="250"/><use class="flor" href="#flor" x="600" y="245"/>
+          <use class="flor" href="#flor" x="660" y="355"/><use class="flor" href="#flor" x="140" y="360"/>
+        </g>
+        <g id="hPassaro" class="cena-el"><g class="passaro"><use href="#passaro" x="520" y="150"/></g></g>
+        <g id="hCriancas" class="cena-el oculto">
+          <g class="pula" style="animation-delay:-.4s"><g transform="translate(600 250)">
+            <rect x="-14" y="-10" width="28" height="40" rx="10" fill="#ff8a65"/><circle cy="-26" r="17" fill="#f2c79b"/>
+            <path d="M-17 -30 q17 -22 34 0 q-8 -6 -17 -6 q-9 0 -17 6z" fill="#5a3b28"/>
+            <circle cx="-6" cy="-26" r="2.2" fill="#2b3a33"/><circle cx="6" cy="-26" r="2.2" fill="#2b3a33"/>
+            <path d="M-5 -18 q5 5 10 0" stroke="#2b3a33" stroke-width="2" fill="none"/></g></g>
+          <g class="pula" style="animation-delay:-.9s"><g transform="translate(660 255)">
+            <rect x="-13" y="-10" width="26" height="36" rx="10" fill="#4f9e57"/><circle cy="-24" r="16" fill="#8d5a3b"/>
+            <circle cx="-14" cy="-36" r="7" fill="#2b2b2b"/><circle cx="14" cy="-36" r="7" fill="#2b2b2b"/>
+            <circle cx="-5" cy="-24" r="2.2" fill="#111"/><circle cx="5" cy="-24" r="2.2" fill="#111"/>
+            <path d="M-5 -16 q5 5 10 0" stroke="#111" stroke-width="2" fill="none"/></g></g>
+        </g>
+        <g id="hDog"><g class="pula"><use href="#dog" x="330" y="250"/></g></g>
+        <g id="hBalao" class="balao oculto">
+          <rect x="400" y="120" width="190" height="56" rx="18" fill="#fff" stroke="#2b3a33" stroke-width="2"/>
+          <path d="M410 172 l-16 22 l34 -20" fill="#fff" stroke="#2b3a33" stroke-width="2"/>
+          <text id="hBalaoTxt" x="495" y="154" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="20" fill="#2b3a33">Au au!</text>
+        </g>
+      </svg>
+      <div class="legenda">
+        <button class="btn leve" id="hVoltar" aria-label="Cena anterior">◀</button>
+        <p id="hTexto" aria-live="polite"></p>
+        <button class="btn leve" id="hOuvir" aria-label="Ouvir narração">🔊</button>
+        <button class="btn" id="hAvancar">Próxima ▶</button>
+      </div>
+      <div class="pontos" id="hPontos"></div>
+    </div>
+  </div>
+</section>
+
+<section id="missao" class="missao">
+  <div class="wrap">
+    <div class="titulo-sec">
+      <span class="selo">Missão 1</span>
+      <h2>Deixe o parque feliz de novo</h2>
+      <p>Três tarefas rápidas. Cada uma vale uma estrela, e no fim a criança ganha a medalha de Pequeno Protetor.</p>
+    </div>
+    <div class="painel">
+      <aside class="etapas">
+        <h3>Suas tarefas</h3>
+        <div class="etapa ativa" data-e="0"><span class="estrela">⭐</span><span>Recolher o lixo do rio <small id="cLixo">(0/5)</small></span></div>
+        <div class="etapa" data-e="1"><span class="estrela">⭐</span><span>Dar água para a Pipoca</span></div>
+        <div class="etapa" data-e="2"><span class="estrela">⭐</span><span>Plantar 3 árvores <small id="cArv">(0/3)</small></span></div>
+        <div class="barra"><b id="barra"></b></div>
+        <div class="dica" id="dica">👆 Toque nos lixinhos que estão no rio e na grama.</div>
+      </aside>
+      <div class="jogo" id="jogo">
+        <svg id="cenaJogo" viewBox="0 0 800 460" role="group" aria-label="Parque da missão">
+          <rect width="800" height="460" fill="#bfe6f5"/>
+          <g class="nuvem b"><ellipse cx="80" cy="60" rx="44" ry="16" fill="#fff"/><ellipse cx="104" cy="50" rx="26" ry="16" fill="#fff"/></g>
+          <path d="M0 200 Q200 160 400 195 T800 185 V460 H0z" fill="#9bd68f"/>
+          <path class="rio" id="rioJogo" d="M0 280 Q220 250 420 280 T800 270 V330 Q600 320 420 338 T0 340z" fill="#8b9b7e" style="transition:fill 1.2s"/>
+          <path d="M0 340 Q200 335 420 338 T800 330 V460 H0z" fill="#7cc67a"/>
+          <!-- lixeira -->
+          <g id="lixeira" transform="translate(720 420)">
+            <rect x="-28" y="-60" width="56" height="60" rx="8" fill="#4f9e57"/>
+            <rect x="-34" y="-70" width="68" height="12" rx="5" fill="#2f7a45"/>
+            <path d="M-10 -36 l10 -10 l10 10 M0 -46 v26" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- lixos -->
+          <g class="lixo clicavel recolhe" tabindex="0" role="button" aria-label="Lata no rio"><rect x="150" y="282" width="34" height="20" rx="5" fill="#c7c7c7" transform="rotate(-15 167 292)"/></g>
+          <g class="lixo clicavel recolhe" tabindex="0" role="button" aria-label="Garrafa no rio"><rect x="330" y="288" width="16" height="34" rx="6" fill="#9fd3ff" stroke="#6bb2e6" transform="rotate(70 338 305)"/></g>
+          <g class="lixo clicavel recolhe" tabindex="0" role="button" aria-label="Sacola no rio"><path d="M520 290 q10 -20 30 -4 l6 24 q-20 8 -34 -2z" fill="#f1ece4" stroke="#bbb" stroke-width="2"/></g>
+          <g class="lixo clicavel recolhe" tabindex="0" role="button" aria-label="Papel na grama"><path d="M250 390 l26 -8 l8 22 l-28 6z" fill="#fff" stroke="#bbb" stroke-width="2"/></g>
+          <g class="lixo clicavel recolhe" tabindex="0" role="button" aria-label="Caixinha na grama"><rect x="450" y="215" width="26" height="20" rx="3" fill="#d65a5a" transform="rotate(12 463 225)"/></g>
+          <!-- tigela -->
+          <g id="tigela" class="clicavel" tabindex="-1" role="button" aria-label="Encher a tigela de água" transform="translate(140 430)">
+            <rect class="agua-tigela" x="-30" y="-22" width="60" height="12" rx="5" fill="#5bb8e0"/>
+            <path d="M-38 -16 h76 l-10 20 h-56z" fill="#ff8a65"/>
+          </g>
+          <!-- covas -->
+          <g id="covas">
+            <g class="cova" data-x="300" data-y="210"><ellipse cx="300" cy="210" rx="20" ry="7" fill="#a86b3c"/></g>
+            <g class="cova" data-x="600" data-y="205"><ellipse cx="600" cy="205" rx="20" ry="7" fill="#a86b3c"/></g>
+            <g class="cova" data-x="420" data-y="420"><ellipse cx="420" cy="420" rx="20" ry="7" fill="#a86b3c"/></g>
+          </g>
+          <g id="arvoresNovas"></g>
+          <g id="jPassaro" class="cena-el oculto"><g class="passaro"><use href="#passaro" x="560" y="120"/></g></g>
+          <g id="jDog" style="transition:transform 1.2s ease-in-out"><g class="pula"><use href="#dog" x="200" y="440"/></g></g>
+        </svg>
+        <div class="vitoria" id="vitoria">
+          <div>
+            <div class="medalha">🏅</div>
+            <h3>Você é um Pequeno Protetor!</h3>
+            <p>O rio ficou limpo, a Pipoca bebeu água e o parque ganhou 3 árvores novas.</p>
+            <button class="btn" id="denovo">Jogar de novo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plataforma">
+  <div class="wrap">
+    <div class="titulo-sec">
+      <span class="selo">A plataforma completa</span>
+      <h2>O que vem depois desta prévia</h2>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="ic">📚</div><h3>Biblioteca de histórias</h3><p>Personagens fixos (Pipoca, Tico e a turma), episódios curtos com narração e legenda.</p></div>
+      <div class="card"><div class="ic">🎯</div><h3>Missões e desafios</h3><p>Jogos rápidos, quiz e desafios para fazer em casa, com estrelas, medalhas e níveis.</p></div>
+      <div class="card"><div class="ic">👨‍👩‍👧</div><h3>Área da família e escola</h3><p>Perfis das crianças, progresso de cada uma e atividades sugeridas para a sala de aula.</p></div>
+      <div class="card"><div class="ic">🔒</div><h3>Seguro para crianças</h3><p>Sem anúncios e sem chat aberto, dados mínimos e acesso pelos responsáveis.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><strong>Pequenos Protetores</strong> · prévia interativa feita para a proposta</p>
+  <p>Personagens e textos de exemplo. Feito com HTML, CSS e SVG animado, leve no celular.</p>
+</footer>
+
+<script>
+/* ---------- história ---------- */
+const cenas = [
+  {t:"Era uma vez a Pipoca, uma cachorrinha que adorava correr no parque perto do rio.", c:"", passaro:true, balao:"Au au!", criancas:false},
+  {t:"Um dia, a Pipoca viu latinhas, garrafas e sacolas jogadas no rio. A água ficou escura.", c:"sujo", passaro:false, balao:"Ih... 😟", criancas:false},
+  {t:"O passarinho Tico foi embora, porque não achava mais água limpa para beber.", c:"sujo", passaro:false, balao:"Cadê o Tico?", criancas:false},
+  {t:"Então a Pipoca chamou a turma: \"Vamos ajudar a cuidar do nosso rio?\"", c:"sujo", passaro:false, balao:"Vamos ajudar?", criancas:true},
+  {t:"Juntos, eles recolheram o lixo, e o rio voltou a brilhar.", c:"limpo", passaro:false, balao:"Conseguimos!", criancas:true},
+  {t:"O Tico voltou, as flores nasceram e o parque ficou feliz. Agora é a sua vez de ajudar!", c:"limpo florido", passaro:true, balao:"Obrigada! 💚", criancas:true},
+];
+let cena = 0, autoplay = null;
+const $ = s => document.querySelector(s);
+const svgH = $("#cenaHistoria"), pontos = $("#hPontos");
+cenas.forEach((_, i) => { const p = document.createElement("i"); pontos.appendChild(p); });
+function mostrar(i){
+  cena = (i + cenas.length) % cenas.length;
+  const c = cenas[cena];
+  svgH.setAttribute("class", c.c);
+  $("#hTexto").textContent = c.t;
+  $("#hPassaro").classList.toggle("oculto", !c.passaro);
+  $("#hCriancas").classList.toggle("oculto", !c.criancas);
+  const b = $("#hBalao"); b.classList.add("oculto");
+  setTimeout(() => { $("#hBalaoTxt").textContent = c.balao; b.classList.remove("oculto"); }, 350);
+  [...pontos.children].forEach((p, k) => p.classList.toggle("on", k === cena));
+  $("#hAvancar").textContent = cena === cenas.length - 1 ? "Ver de novo ↺" : "Próxima ▶";
+}
+$("#hAvancar").onclick = () => mostrar(cena + 1);
+$("#hVoltar").onclick = () => mostrar(cena - 1);
+$("#hOuvir").onclick = () => {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(cenas[cena].t);
+  u.lang = "pt-BR"; u.rate = .95; u.pitch = 1.15;
+  speechSynthesis.speak(u);
+};
+mostrar(0);
+
+/* ---------- missão ---------- */
+const NS = "http://www.w3.org/2000/svg";
+let etapa = 0, lixos = 0, arvores = 0;
+const dicas = [
+  "👆 Toque nos lixinhos que estão no rio e na grama.",
+  "💧 A Pipoca está com sede! Toque na tigela laranja.",
+  "🌱 Toque nos buracos de terra para plantar árvores.",
+];
+function irPara(e){
+  etapa = e;
+  document.querySelectorAll(".etapa").forEach((el, k) => {
+    el.classList.toggle("ativa", k === e);
+    el.classList.toggle("feita", k < e);
+  });
+  $("#barra").style.width = (e / 3 * 100) + "%";
+  $("#dica").textContent = e < 3 ? dicas[e] : "🎉 Missão completa! Próxima missão: salvar as abelhas.";
+  const tig = $("#tigela");
+  tig.classList.toggle("pulsar", e === 1); tig.setAttribute("tabindex", e === 1 ? "0" : "-1");
+  document.querySelectorAll(".cova").forEach(c => {
+    c.classList.toggle("clicavel", e === 2); c.classList.toggle("pulsar", e === 2);
+    c.setAttribute("tabindex", e === 2 ? "0" : "-1"); c.setAttribute("role", "button");
+    c.setAttribute("aria-label", "Plantar árvore");
+  });
+  if (e === 3) vitoria();
+}
+function ativar(el, fn){
+  el.addEventListener("click", fn);
+  el.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); fn(); } });
+}
+document.querySelectorAll(".lixo").forEach(l => ativar(l, () => {
+  if (etapa !== 0 || l.dataset.ok) return;
+  l.dataset.ok = 1;
+  const b = l.getBBox();
+  l.style.transform = `translate(${720 - b.x - b.width/2}px, ${370 - b.y - b.height/2}px) scale(.4)`;
+  l.style.opacity = 0;
+  lixos++; $("#cLixo").textContent = `(${lixos}/5)`;
+  if (lixos === 5) {
+    $("#rioJogo").style.fill = "#5bb8e0";
+    $("#jPassaro").classList.remove("oculto");
+    setTimeout(() => irPara(1), 600);
+  }
+}));
+ativar($("#tigela"), () => {
+  if (etapa !== 1) return;
+  $("#tigela").classList.add("cheia");
+  $("#jDog").style.transform = "translateX(-30px)";
+  setTimeout(() => irPara(2), 1300);
+});
+document.querySelectorAll(".cova").forEach(c => ativar(c, () => {
+  if (etapa !== 2 || c.dataset.ok) return;
+  c.dataset.ok = 1; c.classList.remove("pulsar", "clicavel"); c.setAttribute("tabindex", "-1");
+  const u = document.createElementNS(NS, "use");
+  u.setAttribute("href", "#arvore");
+  u.setAttribute("x", c.dataset.x); u.setAttribute("y", +c.dataset.y + 4);
+  u.setAttribute("class", "arvore");
+  $("#arvoresNovas").appendChild(u);
+  requestAnimationFrame(() => requestAnimationFrame(() => u.classList.add("cresceu")));
+  arvores++; $("#cArv").textContent = `(${arvores}/3)`;
+  if (arvores === 3) setTimeout(() => irPara(3), 900);
+}));
+function vitoria(){
+  const j = $("#jogo"), cores = ["#ffd45c","#ff8a65","#7cc67a","#5bb8e0","#ff9ec7"];
+  for (let i = 0; i < 70; i++) {
+    const c = document.createElement("i");
+    c.className = "confete";
+    c.style.left = Math.random() * 100 + "%";
+    c.style.background = cores[i % cores.length];
+    c.style.animationDuration = 1.8 + Math.random() * 1.8 + "s";
+    c.style.animationDelay = Math.random() * .6 + "s";
+    j.appendChild(c);
+    setTimeout(() => c.remove(), 4500);
+  }
+  setTimeout(() => $("#vitoria").classList.add("on"), 400);
+}
+$("#denovo").onclick = () => {
+  lixos = 0; arvores = 0;
+  $("#cLixo").textContent = "(0/5)"; $("#cArv").textContent = "(0/3)";
+  document.querySelectorAll(".lixo").forEach(l => { delete l.dataset.ok; l.style.transform = ""; l.style.opacity = ""; });
+  document.querySelectorAll(".cova").forEach(c => delete c.dataset.ok);
+  $("#arvoresNovas").innerHTML = "";
+  $("#tigela").classList.remove("cheia");
+  $("#jDog").style.transform = "";
+  $("#rioJogo").style.fill = "";
+  $("#jPassaro").classList.add("oculto");
+  $("#vitoria").classList.remove("on");
+  irPara(0);
+};
+irPara(0);
+</script>
+</body>
+</html>
