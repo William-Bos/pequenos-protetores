@@ -1,19 +1,21 @@
 # Pequenos Protetores · prévia interativa
 
-Página de demonstração feita para a proposta da plataforma educativa **Pequenos Protetores** (crianças aprendendo a cuidar dos animais e da natureza). Personagens e textos são de exemplo.
+Prévia de uma plataforma educativa em que crianças aprendem a cuidar dos animais e da natureza, com histórias animadas e missões.
+
+**[Ver a demonstração](https://pequenos-protetores.vercel.app)**
+
+![Pequenos Protetores](docs/prints/capa.webp)
 
 ## O que tem
-- **Topo animado**: a cachorrinha Pipoca anda, pula e abana o rabo; sol girando, nuvens e passarinho voando.
-- **História animada** ("Pipoca e o rio do parque"): 6 cenas, o cenário muda com a leitura (rio sujo → limpo, flores nascem), balão de fala e botão 🔊 que narra em português (Web Speech API do navegador).
-- **Missão interativa**: recolher 5 lixos, dar água para a Pipoca e plantar 3 árvores; estrelas, barra de progresso, confete e medalha no fim. Funciona com toque, mouse e teclado (Tab + Enter).
-- **Cards** com o que a plataforma completa teria (biblioteca, missões, área da família/escola, segurança).
+- **Topo animado**: a cachorrinha Pipoca anda, pula e abana o rabo, com sol, nuvens e passarinho.
+- **História animada** "Pipoca e o rio do parque": 6 cenas em que o cenário muda com a leitura e um botão narra o texto em voz alta.
+- **Missão interativa**: recolher o lixo, dar água para a Pipoca e plantar árvores, com estrelas, confete e medalha no fim. Funciona com toque, mouse e teclado.
+- **Prévia da plataforma completa**: biblioteca, missões, área da família e da escola, segurança.
 
-## Como foi feito
-Um único `index.html` com HTML, CSS e SVG animado por CSS, sem dependências nem build. Respeita `prefers-reduced-motion`. Fontes Baloo 2 e Nunito (Google Fonts).
+Leve, sem instalação, e respeita quem prefere menos movimento na tela.
 
-## Rodar e publicar
-- Local: abrir `index.html` no navegador.
-- Vercel: importar o repositório (Framework Preset "Other", sem build, raiz do repo).
+**Tecnologias:** HTML, CSS e ilustrações em SVG animadas.
 
-## Histórico
-- 11/12/2026: primeira versão (topo, história, missão, cards).
+> Demonstração: personagens e textos são de exemplo.
+
+<sub>Documentação técnica: [docs/TECNICO.md](docs/TECNICO.md)</sub>
